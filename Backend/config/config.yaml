@@ -1,0 +1,37 @@
+server:
+  host: "0.0.0.0"
+  port: 8080
+  websocket_port: 8081
+  threads: 4
+
+game:
+  tick_rate: 60
+  world_width: 1000
+  world_height: 1000
+  max_players_per_room: 10
+  food_spawn_rate: 0.1
+  initial_snake_length: 3
+
+redis:
+  host: "localhost"
+  port: 6379
+  password: ""
+  database: 0
+
+kafka:
+  brokers: "localhost:9092"
+  topic_prefix: "snake-game"
+  consumer_group: "game-backend"
+
+database:
+  host: "localhost"
+  port: 5432
+  name: "snakegame"
+  user: "postgres"
+  password: "postgres"
+
+logging:
+  level: "INFO"
+  file: "logs/snake-game.log"
+  console: true
+

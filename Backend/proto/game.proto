@@ -1,0 +1,59 @@
+syntax = "proto3";
+
+package snakegame;
+
+message SnakeSegment {
+  int32 x = 1;
+  int32 y = 2;
+}
+
+message PlayerMovement {
+  string player_id = 1;
+  int64 timestamp_ms = 2;
+  enum Direction {
+    UP = 0;
+    DOWN = 1;
+    LEFT = 2;
+    RIGHT = 3;
+  }
+  Direction direction = 3;
+}
+
+message FoodSpawn {
+  int32 id = 1;
+  int32 x = 2;
+  int32 y = 3;
+  int32 value = 4;
+}
+
+message GameState {
+  int64 tick = 1;
+  int32 world_width = 2;
+  int32 world_height = 3;
+  message Snake {
+    string player_id = 1;
+    string name = 2;
+    int32 score = 3;
+    repeated SnakeSegment segments = 4;
+    PlayerMovement.Direction direction = 5;
+    bool alive = 6;
+  }
+  repeated Snake snakes = 4;
+  repeated FoodSpawn foods = 5;
+}
+
+message MatchmakingRequest {
+  string player_id = 1;
+  string player_name = 2;
+  int32 mmr = 3;
+  string region = 4;
+}
+
+message MatchmakingResponse {
+  string match_id = 1;
+  string room_id = 2;
+  string status = 3; // queued, matched, in_progress
+  int32 estimated_wait_seconds = 4;
+  repeated string player_ids = 5;
+}
+

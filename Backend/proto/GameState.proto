@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package snakebite;
+
+message Vector2 {
+    float x = 1;
+    float y = 2;
+}
+
+message SnakeSegment {
+    Vector2 position = 1;
+    int32 segment_index = 2;
+}
+
+message Snake {
+    string player_id = 1;
+    repeated SnakeSegment segments = 2;
+    Vector2 direction = 3;
+    int32 score = 4;
+    bool alive = 5;
+    string color = 6;
+}
+
+message Food {
+    Vector2 position = 1;
+    string food_id = 2;
+    int32 value = 3;
+}
+
+message GameState {
+    string game_id = 1;
+    int64 timestamp = 2;
+    repeated Snake snakes = 3;
+    repeated Food foods = 4;
+    int32 world_width = 5;
+    int32 world_height = 6;
+    int32 tick_number = 7;
+    string room_id = 8;
+}
+
+message PlayerState {
+    string player_id = 1;
+    string username = 2;
+    bool connected = 3;
+    int32 score = 4;
+    int64 last_seen = 5;
+}
+
